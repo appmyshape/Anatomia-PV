@@ -357,43 +357,136 @@ section{padding:104px 0}
 .app-badge{margin-left:auto;flex:none;font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.16em;
   text-transform:uppercase;font-weight:700;color:var(--cyan);border:1px solid rgba(95,198,209,.4);
   padding:5px 9px;border-radius:999px}
-.app-progress{margin-top:18px;background:rgba(244,239,228,.05);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
+.app-progress{position:relative;margin-top:18px;background:rgba(244,239,228,.05);border:1px solid var(--line);border-radius:18px;padding:15px 16px;transition:border-color .5s,box-shadow .5s}
+.phone[data-step="know"] .app-progress,.phone[data-step="result"] .app-progress{border-color:rgba(95,198,209,.55);box-shadow:0 0 0 1px rgba(95,198,209,.25),0 12px 30px rgba(46,139,154,.22)}
+.app-plus{position:absolute;bottom:12px;right:16px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.82rem;color:#7fd6a4;opacity:0;transform:translateY(8px) scale(.8);transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
+.app-plus.show{opacity:1;transform:none}
 .app-progress .ap-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .app-progress .ap-lbl{font-size:.82rem;font-weight:800}
 .app-progress .ap-num{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--cyan);font-weight:700;white-space:nowrap}
 .app-progress .bar{height:8px;border-radius:99px;background:rgba(244,239,228,.1);overflow:hidden;margin-top:10px}
-.app-progress .fill{height:100%;width:30%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.app-progress .fill{height:100%;width:30%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width .9s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px rgba(95,198,209,.55)}
+.app-progress .fill.no-trans{transition:none}
 .app-progress .ap-note{color:var(--muted);font-size:.76rem;margin-top:8px}
-.app-card{margin-top:14px;background:linear-gradient(165deg,#fdfaf2,#efe7d5 72%,#e6dbc2);color:#1c1710;
-  border-radius:20px;padding:16px 17px 15px;position:relative;overflow:hidden;
-  box-shadow:0 24px 44px rgba(0,0,0,.45)}
-.app-card::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(143,29,20,.32);border-radius:14px;pointer-events:none}
-.app-card .ac-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
-.app-card .ac-sys{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+/* demonstração animada do app (loop) */
+.demo-stage{position:relative;height:266px;margin-top:14px;perspective:1100px}
+.demo-view{position:absolute;inset:0;border-radius:20px;overflow:hidden;opacity:0;visibility:hidden;
+  transform:translateY(20px) scale(.965);filter:blur(3px);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.25,1),filter .65s ease,visibility 0s linear .65s}
+.demo-view.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}
+.demo-view.leaving{transform:translateY(-16px) scale(.97)}
+/* capa do deck */
+.demo-cover{background:linear-gradient(160deg,#fdfaf2,#efe7d5 72%,#e6dbc2);color:#1c1710;
+  padding:18px 18px 16px;box-shadow:0 24px 44px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.demo-cover::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(143,29,20,.32);border-radius:14px;pointer-events:none}
+.dc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.dc-sys{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
   font-weight:700;background:rgba(232,64,47,.13);color:var(--red-deep);padding:5px 10px;border-radius:999px;white-space:nowrap}
-.app-card .ac-count{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;opacity:.55;white-space:nowrap}
-.app-card .ac-body{display:flex;align-items:center;gap:13px;margin-top:10px;position:relative;z-index:1}
-.app-card .ac-art{flex:none;width:74px}
-.app-card .ac-art svg{width:100%;height:auto;display:block}
-.app-card .ac-q{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.99rem;line-height:1.24}
-.app-card .ac-a{margin-top:9px;font-size:.86rem;color:#4c4433;position:relative;z-index:1}
-.app-card .ac-a b{color:var(--red-deep)}
-.app-card .ac-macete{margin-top:10px;background:rgba(232,64,47,.1);border:1px solid rgba(255,90,69,.35);
-  border-radius:12px;padding:9px 12px;font-weight:800;font-size:.84rem;color:var(--red-deep);position:relative;z-index:1;text-align:center}
+.dc-count{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;opacity:.55;white-space:nowrap}
+.dc-body{display:flex;align-items:center;gap:14px;margin-top:8px;position:relative;z-index:1}
+.dc-art{flex:none;width:86px}
+.dc-art svg{width:100%;height:auto;display:block}
+.dc-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.28rem;line-height:1.12}
+.dc-sub{color:#5c5546;font-size:.84rem;margin-top:4px;line-height:1.4}
+.dc-progress{position:relative;z-index:1;margin-top:auto}
+.dc-progress .dc-row{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:#4c4433}
+.dc-progress .dc-row b{font-family:"JetBrains Mono",monospace;color:var(--red-deep)}
+.dc-bar{height:8px;border-radius:99px;background:rgba(28,23,16,.14);overflow:hidden;margin-top:7px}
+.dc-bar i{display:block;height:100%;width:60%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--red-hot));transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.dc-cta{position:relative;z-index:1;margin-top:13px;text-align:center;background:var(--red-deep);color:#fff;
+  font-weight:800;font-size:.9rem;border-radius:999px;padding:11px 14px;box-shadow:0 12px 24px rgba(143,29,20,.35)}
+/* carta que vira */
+.demo-cardwrap{box-shadow:none;overflow:visible;background:transparent}
+.demo-flip{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .95s cubic-bezier(.35,.1,.65,.9)}
+.demo-flip.flipped{transform:rotateY(180deg)}
+.demo-face{position:absolute;inset:0;border-radius:20px;padding:16px 17px 15px;display:flex;flex-direction:column;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:visibility 0s linear .46s}
+.demo-front{background:linear-gradient(165deg,#fdfaf2,#efe7d5 72%,#e6dbc2);color:#1c1710;
+  box-shadow:0 24px 44px rgba(0,0,0,.45);transform:rotateY(0deg) translateZ(1px);visibility:visible}
+.demo-front::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(143,29,20,.32);border-radius:14px;pointer-events:none}
+.demo-flip.flipped .demo-front{visibility:hidden}
+.demo-back{background:linear-gradient(165deg,#17222e,#0e151f 72%);color:var(--ivory);
+  border:1px solid rgba(95,198,209,.4);box-shadow:0 24px 44px rgba(0,0,0,.5);
+  transform:rotateY(180deg) translateZ(1px);visibility:hidden}
+.demo-flip.flipped .demo-back{visibility:visible}
+.df-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.df-sys{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.demo-front .df-sys{background:rgba(232,64,47,.13);color:var(--red-deep)}
+.demo-back .df-sys{background:rgba(95,198,209,.14);color:var(--cyan)}
+.df-count{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;opacity:.55;white-space:nowrap}
+.df-body{display:flex;align-items:center;gap:13px;margin-top:9px;position:relative;z-index:1}
+.df-art{flex:none;width:72px}
+.df-art svg{width:100%;height:auto;display:block}
+.df-q{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1rem;line-height:1.26}
+.df-hint{position:relative;z-index:1;margin-top:11px;min-height:44px;display:flex;align-items:center;
+  background:rgba(46,139,154,.12);border:1px solid rgba(46,139,154,.35);border-radius:13px;padding:9px 13px;
+  font-size:.85rem;color:#274b54;opacity:0;transform:translateY(10px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1)}
+.df-hint b{color:var(--red-deep)}
+.phone[data-step="hint"] .df-hint,.phone[data-step="static"] .df-hint{opacity:1;transform:none}
+.df-tap{margin-top:auto;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:800;color:var(--red-deep);font-size:.88rem;padding-top:10px}
+.df-tap svg{animation:nudge 1.6s ease-in-out infinite}
+.df-static-answer{display:none;position:relative;z-index:1;margin-top:10px;font-size:.88rem;color:#4c4433;text-align:center}
+.df-static-answer b{color:var(--red-deep)}
+.phone[data-step="static"] .df-static-answer{display:block}
+.phone[data-step="static"] .df-tap{display:none}
+.db-answer{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.55rem;line-height:1.12;text-align:center;color:#fff;margin-top:14px;position:relative;z-index:1}
+.db-answer small{display:block;font-size:.86rem;font-weight:600;color:var(--cyan);margin-top:4px;font-family:"Manrope",sans-serif}
+.db-why{text-align:center;color:var(--ivory-dim);font-size:.88rem;line-height:1.45;margin-top:11px;position:relative;z-index:1}
+.db-macete{margin-top:auto;position:relative;z-index:1;border:1px solid rgba(255,90,69,.4);background:rgba(232,64,47,.12);
+  border-radius:13px;padding:11px 13px;text-align:center;font-weight:800;font-size:.9rem;color:#ffb4a6}
+/* resultado da rodada */
+.demo-result{background:linear-gradient(165deg,#17222e,#0c1219 74%);border:1px solid rgba(95,198,209,.4);
+  padding:20px 20px 17px;box-shadow:0 24px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;text-align:center}
+.dr-check{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:rgba(63,174,106,.18);border:1.5px solid rgba(127,214,164,.65);box-shadow:0 0 34px rgba(63,174,106,.35)}
+.dr-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;margin-top:13px;line-height:1.15}
+.dr-sub{color:var(--muted);font-size:.86rem;margin-top:5px;line-height:1.45}
+.dr-dots{display:flex;gap:8px;margin-top:15px}
+.dr-dots i{width:11px;height:11px;border-radius:50%;background:rgba(244,239,228,.18)}
+.dr-dots i.ok{background:#3fae6a;box-shadow:0 0 10px rgba(63,174,106,.6)}
+.dr-bar{width:100%;height:9px;border-radius:99px;background:rgba(244,239,228,.16);overflow:hidden;margin-top:13px;flex:none}
+.dr-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),#3fae6a);transition:width .85s cubic-bezier(.2,.7,.2,1) .15s}
+.demo-result.on .dr-bar i{width:80%}
+.dr-next{margin-top:auto;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:700;padding-top:12px;white-space:nowrap}
+/* toque simulado + selo de acerto */
+.demo-tap{position:absolute;z-index:6;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.22);
+  box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 0 5px rgba(255,255,255,.28);
+  opacity:0;pointer-events:none;
+  transition:left .75s cubic-bezier(.3,.7,.25,1),top .75s cubic-bezier(.3,.7,.25,1),opacity .4s ease,transform .25s ease}
+.demo-tap.show{opacity:1}
+.demo-tap.tapping{transform:scale(.78)}
+.demo-tap::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.75);opacity:0}
+.demo-tap.tapping::after{animation:tap-ring .55s ease-out}
+@keyframes tap-ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.demo-burst{position:absolute;z-index:7;right:16px;top:12px;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;background:#3fae6a;color:#fff;font-weight:800;font-size:1.15rem;
+  box-shadow:0 14px 30px rgba(63,174,106,.5);opacity:0;transform:scale(.4) rotate(-18deg);
+  transition:opacity .4s ease,transform .5s cubic-bezier(.2,.9,.3,1.45);pointer-events:none}
+.demo-burst.show{opacity:1;transform:none}
+.phone-caption{margin-top:20px;text-align:center;color:var(--muted);font-size:.88rem;font-weight:700}
+.phone-caption b{color:var(--cyan)}
 .app-actions{display:flex;gap:10px;margin-top:14px}
-.app-actions button{flex:1;border-radius:999px;padding:11px 8px;font-weight:800;font-size:.88rem;min-height:44px;
-  border:1px solid transparent;transition:transform .2s,background .2s}
-.app-actions .aa-know{background:var(--teal);color:#fff}
-.app-actions .aa-know:hover{background:#3799ab}
+.app-actions>div{flex:1;border-radius:999px;padding:11px 8px;font-weight:800;font-size:.88rem;min-height:44px;
+  border:1px solid transparent;display:flex;align-items:center;justify-content:center;
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease,opacity .4s ease}
+.app-actions .aa-know{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(46,139,154,.35)}
+.app-actions .aa-know.pressed{transform:scale(.94);background:#3799ab;box-shadow:0 0 0 3px rgba(127,214,164,.55),0 8px 20px rgba(46,139,154,.45)}
 .app-actions .aa-dunno{background:transparent;color:var(--ivory);border-color:rgba(244,239,228,.3)}
-.app-actions .aa-dunno:hover{border-color:var(--red-hot);color:var(--red-hot)}
-.app-feedback{min-height:22px;text-align:center;color:var(--cyan);font-weight:700;font-size:.84rem;margin-top:10px}
+.phone[data-step="cover"] .app-actions,.phone[data-step="question"] .app-actions,.phone[data-step="hint"] .app-actions{opacity:.45}
+.app-feedback{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cyan);font-weight:700;font-size:.85rem;line-height:1.4;margin-top:9px;padding:0 6px;transition:opacity .3s ease}
 .app-decks{margin-top:8px}
 .app-decks h4{margin:0 0 10px;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.24em;
   text-transform:uppercase;color:var(--muted);font-weight:700}
 .deck-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .deck-chip{display:flex;align-items:center;gap:7px;background:rgba(244,239,228,.05);border:1px solid var(--line);
-  border-radius:13px;padding:9px 8px;font-size:.70rem;letter-spacing:-.02em;font-weight:700;min-width:0}
+  border-radius:13px;padding:9px 8px;font-size:.70rem;letter-spacing:-.02em;font-weight:700;min-width:0;
+  transition:border-color .5s,background .5s,transform .5s}
+.phone[data-step="cover"] .deck-chip:first-child{border-color:rgba(255,90,69,.75);background:rgba(232,64,47,.14);transform:translateY(-2px)}
 .deck-chip i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--red-hot)}
 .deck-chip:nth-child(even) i{background:var(--cyan)}
 .deck-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -693,6 +786,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-
   .rv{opacity:1;transform:none}
   .face{transition-delay:0s!important}
   .header-cta::before,.btn-red::before{display:none}
+  .demo-tap,.demo-burst{display:none!important}
   header .logo-mark,.vitrine-frame img{animation:none!important;transform:none}
 }
 </style>
@@ -794,7 +888,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-
     <div class="receive-grid">
       <!-- celular com a tela do app -->
       <div class="phone-zone">
-        <div class="phone" role="img" aria-label="Celular mostrando o aplicativo AnatoCards: progresso de estudo, uma carta do sistema cardiovascular aberta e os decks dos 8 sistemas">
+        <div class="phone" id="demoPhone" data-step="cover" role="img" aria-label="Demonstração animada em loop do aplicativo AnatoCards: a pessoa abre o deck cardiovascular, lê a pergunta de uma carta, vê a dica, vira a carta para conferir a resposta, marca que lembrou, o progresso avança e aparece o resultado parcial da rodada">
           <div class="phone-screen">
             <div class="phone-notch" aria-hidden="true"></div>
             <div class="app-head">
@@ -813,26 +907,69 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-
               </div>
               <div class="bar"><div class="fill" id="phoneProgressFill"></div></div>
               <p class="ap-note">Salvo na nuvem: feche o app e continue de onde parou.</p>
+              <span class="app-plus" id="demoPlus">+1 carta</span>
             </div>
 
-            <div class="app-card">
-              <div class="ac-top">
-                <span class="ac-sys">Cardiovascular</span>
-                <span class="ac-count">Carta aberta</span>
+            <!-- demonstração em loop: decks → pergunta → dica → virada → acerto → resultado -->
+            <div class="demo-stage" id="demoStage" aria-hidden="true">
+              <div class="demo-view demo-cover on" id="demoCover">
+                <div class="dc-top"><span class="dc-sys">Deck aberto</span><span class="dc-count">20 cartas</span></div>
+                <div class="dc-body">
+                  <div class="dc-art" id="phoneArt"></div>
+                  <div>
+                    <p class="dc-title">Cardiovascular</p>
+                    <p class="dc-sub">Coração, válvulas e grandes vasos, carta por carta.</p>
+                  </div>
+                </div>
+                <div class="dc-progress">
+                  <div class="dc-row"><span>Progresso no deck</span><b id="demoDeckNum">12 / 20</b></div>
+                  <div class="dc-bar"><i id="demoDeckFill"></i></div>
+                </div>
+                <div class="dc-cta" id="demoCoverCta">Continuar revisão</div>
               </div>
-              <div class="ac-body">
-                <div class="ac-art" id="phoneArt" aria-hidden="true"></div>
-                <p class="ac-q">Qual válvula separa o átrio esquerdo do ventrículo esquerdo?</p>
+
+              <div class="demo-view demo-cardwrap" id="demoCardWrap">
+                <div class="demo-flip" id="demoFlip">
+                  <div class="demo-face demo-front">
+                    <div class="df-top"><span class="df-sys">Cardiovascular</span><span class="df-count">Carta 13 / 20</span></div>
+                    <div class="df-body">
+                      <div class="df-art" id="demoFrontArt"></div>
+                      <p class="df-q">Qual válvula separa o átrio esquerdo do ventrículo esquerdo?</p>
+                    </div>
+                    <p class="df-hint"><span><b>Dica:</b> ela tem duas cúspides — e nome de chapéu de bispo.</span></p>
+                    <p class="df-static-answer">Resposta: <b>Válvula mitral</b> (bicúspide) · Mitral = esquerda, duas pontas</p>
+                    <div class="df-tap">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5" stroke="#8f1d14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      Toque para virar a carta
+                    </div>
+                  </div>
+                  <div class="demo-face demo-back">
+                    <div class="df-top"><span class="df-sys">Resposta</span><span class="df-count">Carta 13 / 20</span></div>
+                    <p class="db-answer">Válvula mitral<small>também chamada de bicúspide</small></p>
+                    <p class="db-why">É por ela que o sangue oxigenado passa do átrio esquerdo para o ventrículo esquerdo, rumo à aorta.</p>
+                    <div class="db-macete">“Mitral = esquerda, duas pontas”</div>
+                  </div>
+                </div>
               </div>
-              <p class="ac-a">Resposta: <b>Válvula mitral</b> (bicúspide)</p>
-              <div class="ac-macete">Mitral = esquerda, duas pontas</div>
+
+              <div class="demo-view demo-result" id="demoResult">
+                <span class="dr-check"><svg width="30" height="30"><use href="#check"/></svg></span>
+                <p class="dr-title">Carta lembrada</p>
+                <p class="dr-sub">Resultado parcial desta rodada de exemplo:<br><b style="color:var(--ivory)">4 de 5 cartas lembradas</b></p>
+                <div class="dr-dots"><i class="ok"></i><i class="ok"></i><i></i><i class="ok"></i><i class="ok"></i></div>
+                <div class="dr-bar"><i></i></div>
+                <p class="dr-next">Progresso salvo · próxima carta…</p>
+              </div>
+
+              <span class="demo-burst" id="demoBurst">✓</span>
             </div>
 
-            <div class="app-actions">
-              <button type="button" class="aa-know" id="phoneKnow">Lembrei ✓</button>
-              <button type="button" class="aa-dunno" id="phoneDunno">Ainda não</button>
+            <div class="app-actions" aria-hidden="true">
+              <div class="aa-know" id="demoKnow">Lembrei ✓</div>
+              <div class="aa-dunno">Ainda não</div>
             </div>
-            <p class="app-feedback" id="phoneFeedback" aria-live="polite">No app, você marca cada carta assim.</p>
+            <p class="app-feedback" id="demoFeedback" aria-hidden="true">Escolha um deck e continue de onde parou.</p>
+            <span class="demo-tap" id="demoTap" aria-hidden="true"></span>
 
             <div class="app-decks">
               <h4>Decks dos 8 sistemas</h4>
@@ -849,6 +986,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-
             </div>
           </div>
         </div>
+        <p class="phone-caption"><b>Demonstração em loop</b> · exemplo de uso do app, carta por carta</p>
       </div>
 
       <!-- texto + selo de acesso + amostra grátis -->
@@ -1714,30 +1852,160 @@ btnRestart.addEventListener("click", function(){
 renderCard(false);
 document.getElementById("sceneArt").innerHTML = art("coracao", true);
 
-/* ---------- amostra do app + cartas de exemplo ---------- */
+/* ---------- demonstração do app em loop + cartas de exemplo ---------- */
 document.getElementById("phoneArt").innerHTML = art("coracao", true);
+document.getElementById("demoFrontArt").innerHTML = art("coracao", true);
 document.querySelectorAll("[data-sample-art]").forEach(function(el){
   el.innerHTML = art(el.getAttribute("data-sample-art"), true);
 });
-var phoneDone = 36, phoneAnswered = false;
-var phoneFeedback = document.getElementById("phoneFeedback");
-function phoneAnswer(known){
-  if(phoneAnswered){
-    phoneFeedback.textContent = "É assim em cada carta: marcou, o app guarda e segue para a próxima.";
+
+/* Linha do tempo do loop (~14,7s), dirigida por relógio próprio:
+   o tempo só avança com o celular visível na tela, então a
+   demonstração pausa fora da tela e retoma de onde parou. */
+(function(){
+  var phone = document.getElementById("demoPhone");
+  var screen = phone.querySelector(".phone-screen");
+  var cover = document.getElementById("demoCover");
+  var cardWrap = document.getElementById("demoCardWrap");
+  var flipEl = document.getElementById("demoFlip");
+  var result = document.getElementById("demoResult");
+  var feedback = document.getElementById("demoFeedback");
+  var knowBtn = document.getElementById("demoKnow");
+  var tap = document.getElementById("demoTap");
+  var burst = document.getElementById("demoBurst");
+  var plus = document.getElementById("demoPlus");
+  var progNum = document.getElementById("phoneProgressNum");
+  var progFill = document.getElementById("phoneProgressFill");
+  var deckNum = document.getElementById("demoDeckNum");
+  var deckFill = document.getElementById("demoDeckFill");
+  var coverCta = document.getElementById("demoCoverCta");
+
+  var LOOP = 14700;
+  /* marcos (ms): capa 0 · pergunta 2200 · dica 4600 · virada 6600 ·
+     toque em "Lembrei" 9400 (pressiona ~10200) · resultado 11600 ·
+     desvanecer e recomeçar 14200 */
+  function phaseAt(t){
+    if(t < 2200) return "cover";
+    if(t < 4600) return "question";
+    if(t < 6600) return "hint";
+    if(t < 9400) return "answer";
+    if(t < 11600) return "know";
+    if(t < 14200) return "result";
+    return "reset";
+  }
+  var FEEDBACK = {
+    cover: "Escolha um deck e continue de onde parou.",
+    question: "Leia a pergunta e tente lembrar antes de virar.",
+    hint: "Travou? A dica ajuda sem entregar a resposta.",
+    answer: "Vire a carta e confira: resposta, explicação e macete.",
+    knowBefore: "Lembrou? Marque “Lembrei” para registrar.",
+    knowAfter: "Acerto registrado — progresso salvo na sua conta.",
+    result: "O app guarda seu avanço e já chama a próxima carta.",
+    reset: "E a revisão continua, carta por carta."
+  };
+
+  var lastPhase = "", lastFeedback = "", lastDone = -1;
+  function setFeedback(txt){
+    if(txt !== lastFeedback){ lastFeedback = txt; feedback.textContent = txt; }
+  }
+  function setProgress(done, instant){
+    if(done === lastDone) return;
+    lastDone = done;
+    progNum.textContent = done + " / 120 cartas";
+    progFill.classList.toggle("no-trans", !!instant);
+    progFill.style.width = (done / 120 * 100) + "%";
+    var deckDone = done - 24; /* 36→12/20 no deck, 37→13/20 */
+    deckNum.textContent = deckDone + " / 20";
+    deckFill.style.width = (deckDone / 20 * 100) + "%";
+  }
+  function moveTap(target, show, tapping){
+    tap.classList.toggle("show", !!show);
+    tap.classList.toggle("tapping", !!tapping);
+    if(!target) return;
+    var s = screen.getBoundingClientRect(), r = target.getBoundingClientRect();
+    tap.style.left = (r.left - s.left + r.width / 2) + "px";
+    tap.style.top = (r.top - s.top + r.height / 2) + "px";
+  }
+
+  function render(t){
+    var phase = phaseAt(t);
+    if(phase !== lastPhase){
+      lastPhase = phase;
+      phone.setAttribute("data-step", phase);
+      cover.classList.toggle("on", phase === "cover");
+      cover.classList.toggle("leaving", phase === "question");
+      cardWrap.classList.toggle("on", phase === "question" || phase === "hint" || phase === "answer" || phase === "know");
+      cardWrap.classList.toggle("leaving", phase === "result");
+      result.classList.toggle("on", phase === "result");
+      result.classList.toggle("leaving", phase === "reset");
+      flipEl.classList.toggle("flipped", phase === "answer" || phase === "know");
+    }
+    var pressed = t >= 10200 && t < 10950;
+    var scored = t >= 10300 && t < 14400;
+    knowBtn.classList.toggle("pressed", pressed);
+    burst.classList.toggle("show", t >= 10300 && t < 11600);
+    plus.classList.toggle("show", scored && phase !== "reset");
+    setProgress(scored ? 37 : 36, phase === "reset" || t < 300);
+
+    if(phase === "cover"){
+      setFeedback(FEEDBACK.cover);
+      moveTap(coverCta, t > 500, t >= 1650 && t < 2050);
+    } else if(phase === "question"){
+      setFeedback(FEEDBACK.question);
+      moveTap(cardWrap, false, false);
+    } else if(phase === "hint"){
+      setFeedback(FEEDBACK.hint);
+      moveTap(cardWrap, t > 5300, t >= 6000 && t < 6400);
+    } else if(phase === "answer"){
+      setFeedback(FEEDBACK.answer);
+      moveTap(cardWrap, t < 7000, false);
+    } else if(phase === "know"){
+      setFeedback(pressed || scored ? FEEDBACK.knowAfter : FEEDBACK.knowBefore);
+      moveTap(knowBtn, true, pressed);
+    } else if(phase === "result"){
+      setFeedback(FEEDBACK.result);
+      moveTap(knowBtn, false, false);
+    } else {
+      setFeedback(FEEDBACK.reset);
+      moveTap(null, false, false);
+    }
+  }
+
+  if(reduced){
+    /* movimento reduzido: tela fixa e legível, sem loop */
+    phone.setAttribute("data-step", "static");
+    cover.classList.remove("on");
+    cardWrap.classList.add("on");
+    setProgress(36, true);
+    setFeedback("Exemplo do app: pergunta, dica, resposta e macete em cada carta — você marca “Lembrei” e o progresso fica salvo.");
     return;
   }
-  phoneAnswered = true;
-  if(known){
-    phoneDone++;
-    document.getElementById("phoneProgressNum").textContent = phoneDone + " / 120 cartas";
-    document.getElementById("phoneProgressFill").style.width = (phoneDone / 120 * 100) + "%";
-    phoneFeedback.textContent = "Boa! Progresso salvo na nuvem, na sua conta.";
-  } else {
-    phoneFeedback.textContent = "Sem problema: essa carta volta para a sua pilha de revisão.";
+
+  var elapsed = 0, lastStamp = null, running = false, rafId = null;
+  function frame(stamp){
+    if(!running){ lastStamp = null; return; }
+    if(lastStamp !== null && !document.hidden){
+      elapsed = (elapsed + (stamp - lastStamp)) % LOOP;
+    }
+    lastStamp = stamp;
+    render(elapsed);
+    rafId = requestAnimationFrame(frame);
   }
-}
-document.getElementById("phoneKnow").addEventListener("click", function(){ phoneAnswer(true); });
-document.getElementById("phoneDunno").addEventListener("click", function(){ phoneAnswer(false); });
+  function setRunning(on){
+    if(on === running) return;
+    running = on;
+    if(on){ lastStamp = null; rafId = requestAnimationFrame(frame); }
+    else if(rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
+  }
+  render(0);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      setRunning(entries[0].isIntersecting);
+    }, {threshold: .18}).observe(phone);
+  } else {
+    setRunning(true);
+  }
+})();
 
 /* ---------- marquee de sistemas ---------- */
 var systems = ["Cardiovascular","Nervoso","Respiratório","Muscular","Esquelético","Digestório","Urinário","Endócrino"];

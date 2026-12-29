@@ -403,6 +403,23 @@ body.modal-open{overflow:hidden}
   .splash{animation-delay:.9s!important}
   .splash *{animation-delay:0s!important}
 }
+
+/* ===== bônus de estudo (área do aluno logado) ===== */
+.bonus-grid{display:grid;gap:12px}
+.bonus-card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid rgba(232,163,61,.35);
+  border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+.bonus-card::after{content:"";position:absolute;inset:-70px -50px auto auto;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,61,.18),transparent 65%);pointer-events:none}
+.bonus-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;
+  background:rgba(232,163,61,.13);border:1px solid rgba(232,163,61,.45);color:var(--gold);position:relative;z-index:1}
+.bonus-icon svg{width:24px;height:24px}
+.bonus-kicker{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.bonus-card h3{font-size:21px;font-weight:800;line-height:1.15;position:relative;z-index:1}
+.bonus-card p{color:var(--muted);font-size:14.5px;flex:1;position:relative;z-index:1}
+.btn-bonus{background:linear-gradient(180deg,#f2b355,var(--gold));color:#2a1a05;box-shadow:0 12px 28px rgba(232,163,61,.25);
+  position:relative;z-index:1;padding:12px 20px}
+.btn-bonus:hover{background:linear-gradient(180deg,#ffc06a,#f2b355)}
+@media (min-width:900px){.bonus-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -499,6 +516,45 @@ body.modal-open{overflow:hidden}
         <p>Toque num deck para estudar só ele. O progresso de cada um fica marcado aqui.</p>
       </div>
       <div class="deck-grid" id="deckGrid"></div>
+
+      <div id="bonusSection" hidden>
+        <div class="section-head">
+          <h2>Bônus de estudo</h2>
+          <p>Incluídos na sua compra — baixe e estude junto com as cartas.</p>
+        </div>
+        <div class="bonus-grid">
+          <article class="bonus-card">
+            <span class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+            <span class="bonus-kicker">Bônus 01 · PDF</span>
+            <h3>Guia de Revisão em 7 Dias</h3>
+            <p>Um roteiro dia a dia para revisar os 8 sistemas na semana da prova, sem tentar abraçar tudo de uma vez.</p>
+            <a class="btn btn-bonus" href="https://shsxunffidtdxzukiiim.supabase.co/storage/v1/object/public/anatocards/bonus-guia-revisao-7-dias.pdf" target="_blank" rel="noopener" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              Baixar o guia
+            </a>
+          </article>
+          <article class="bonus-card">
+            <span class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>
+            <span class="bonus-kicker">Bônus 02 · PDF</span>
+            <h3>Mapa dos 8 Sistemas</h3>
+            <p>A visão geral dos 8 sistemas lado a lado, para enxergar onde cada estrutura se encaixa no corpo inteiro.</p>
+            <a class="btn btn-bonus" href="https://shsxunffidtdxzukiiim.supabase.co/storage/v1/object/public/anatocards/bonus-mapa-8-sistemas.pdf" target="_blank" rel="noopener" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              Baixar o mapa
+            </a>
+          </article>
+          <article class="bonus-card">
+            <span class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="m9 12 2 2 4-4"/><path d="M9 18h6"/></svg></span>
+            <span class="bonus-kicker">Bônus 03 · PDF</span>
+            <h3>Checklist de Véspera de Prova</h3>
+            <p>A lista final do que conferir na véspera: o essencial de cada sistema para chegar na prova com a cabeça no lugar.</p>
+            <a class="btn btn-bonus" href="https://shsxunffidtdxzukiiim.supabase.co/storage/v1/object/public/anatocards/bonus-checklist-vespera-prova.pdf" target="_blank" rel="noopener" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              Baixar o checklist
+            </a>
+          </article>
+        </div>
+      </div>
 
       <div class="section-head">
         <h2>Todas as estruturas</h2>
@@ -2510,6 +2566,7 @@ function updateAccountUI(){
   $id('syncNoteText').textContent = st.text;
   $id('syncNoteBtn').hidden = !!currentUser;
   $id('authClose').hidden = !currentUser;
+  $id('bonusSection').hidden = !currentUser;
   if(currentUser){
     $id('profileAvatar').textContent = firstName(displayName()).charAt(0).toUpperCase();
     $id('profileName').textContent = displayName();

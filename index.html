@@ -281,6 +281,168 @@ section{padding:104px 0}
 </head>
 <body>
 <style>
+/* ---------- veja o que você recebe ---------- */
+.receive{position:relative;padding:84px 0 96px;overflow:hidden}
+.receive::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 480px at 16% 22%,rgba(46,139,154,.14),transparent 62%),
+             radial-gradient(700px 520px at 88% 66%,rgba(232,64,47,.13),transparent 62%)}
+.receive .wrap{position:relative}
+.receive-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:58px;align-items:center;margin-top:52px}
+
+/* celular com a tela do app */
+.phone-zone{position:relative;display:grid;place-items:center}
+.phone-zone::before{content:"";position:absolute;width:min(500px,120vw);aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(244,239,228,.14);
+  background:radial-gradient(circle,rgba(95,198,209,.1),transparent 66%);pointer-events:none}
+.phone{position:relative;width:min(352px,92vw);border-radius:46px;padding:13px;
+  background:linear-gradient(160deg,#2a333f,#0c1016 55%,#1b232e);
+  border:1px solid rgba(244,239,228,.22);
+  box-shadow:0 54px 110px rgba(0,0,0,.66),0 0 80px rgba(46,139,154,.16);
+  transform:rotate(-2deg)}
+.phone::before{content:"";position:absolute;right:-3px;top:128px;width:3px;height:74px;border-radius:3px;background:#39434f}
+.phone-screen{position:relative;border-radius:35px;overflow:hidden;background:linear-gradient(180deg,#0d141d,#090d12);padding:20px 18px 22px}
+.phone-notch{width:104px;height:24px;border-radius:99px;background:#05070a;margin:-8px auto 14px}
+.app-head{display:flex;align-items:center;gap:10px}
+.app-head .logo-mark{width:34px;height:34px}
+.app-head .ah-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.06rem;line-height:1.05}
+.app-head .ah-name b{color:var(--red-hot)}
+.app-head .ah-sub{color:var(--muted);font-size:.74rem;margin-top:2px}
+.app-badge{margin-left:auto;flex:none;font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:700;color:var(--cyan);border:1px solid rgba(95,198,209,.4);
+  padding:5px 9px;border-radius:999px}
+.app-progress{margin-top:18px;background:rgba(244,239,228,.05);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
+.app-progress .ap-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.app-progress .ap-lbl{font-size:.82rem;font-weight:800}
+.app-progress .ap-num{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--cyan);font-weight:700;white-space:nowrap}
+.app-progress .bar{height:8px;border-radius:99px;background:rgba(244,239,228,.1);overflow:hidden;margin-top:10px}
+.app-progress .fill{height:100%;width:30%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.app-progress .ap-note{color:var(--muted);font-size:.76rem;margin-top:8px}
+.app-card{margin-top:14px;background:linear-gradient(165deg,#fdfaf2,#efe7d5 72%,#e6dbc2);color:#1c1710;
+  border-radius:20px;padding:16px 17px 15px;position:relative;overflow:hidden;
+  box-shadow:0 24px 44px rgba(0,0,0,.45)}
+.app-card::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(143,29,20,.32);border-radius:14px;pointer-events:none}
+.app-card .ac-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.app-card .ac-sys{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;background:rgba(232,64,47,.13);color:var(--red-deep);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.app-card .ac-count{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;opacity:.55;white-space:nowrap}
+.app-card .ac-body{display:flex;align-items:center;gap:13px;margin-top:10px;position:relative;z-index:1}
+.app-card .ac-art{flex:none;width:74px}
+.app-card .ac-art svg{width:100%;height:auto;display:block}
+.app-card .ac-q{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.99rem;line-height:1.24}
+.app-card .ac-a{margin-top:9px;font-size:.86rem;color:#4c4433;position:relative;z-index:1}
+.app-card .ac-a b{color:var(--red-deep)}
+.app-card .ac-macete{margin-top:10px;background:rgba(232,64,47,.1);border:1px solid rgba(255,90,69,.35);
+  border-radius:12px;padding:9px 12px;font-weight:800;font-size:.84rem;color:var(--red-deep);position:relative;z-index:1;text-align:center}
+.app-actions{display:flex;gap:10px;margin-top:14px}
+.app-actions button{flex:1;border-radius:999px;padding:11px 8px;font-weight:800;font-size:.88rem;min-height:44px;
+  border:1px solid transparent;transition:transform .2s,background .2s}
+.app-actions .aa-know{background:var(--teal);color:#fff}
+.app-actions .aa-know:hover{background:#3799ab}
+.app-actions .aa-dunno{background:transparent;color:var(--ivory);border-color:rgba(244,239,228,.3)}
+.app-actions .aa-dunno:hover{border-color:var(--red-hot);color:var(--red-hot)}
+.app-feedback{min-height:22px;text-align:center;color:var(--cyan);font-weight:700;font-size:.84rem;margin-top:10px}
+.app-decks{margin-top:8px}
+.app-decks h4{margin:0 0 10px;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted);font-weight:700}
+.deck-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.deck-chip{display:flex;align-items:center;gap:7px;background:rgba(244,239,228,.05);border:1px solid var(--line);
+  border-radius:13px;padding:9px 8px;font-size:.70rem;letter-spacing:-.02em;font-weight:700;min-width:0}
+.deck-chip i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--red-hot)}
+.deck-chip:nth-child(even) i{background:var(--cyan)}
+.deck-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-chip b{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);flex:none}
+
+/* texto ao lado do celular */
+.receive-copy h3{font-size:clamp(1.55rem,3vw,2.1rem);font-weight:800;margin-bottom:12px}
+.receive-copy h3 em{font-style:normal;color:var(--red-hot)}
+.receive-copy>p{color:var(--muted);font-size:1.04rem;max-width:34rem}
+.receive-feats{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.receive-feats li{display:flex;gap:13px;align-items:flex-start;color:var(--ivory-dim);font-size:1rem}
+.receive-feats li b{color:var(--ivory)}
+.receive-feats .ck{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(63,174,106,.18);display:grid;place-items:center;margin-top:1px}
+.access-seal{display:flex;gap:15px;align-items:flex-start;margin-top:28px;border:1px solid rgba(95,198,209,.38);
+  border-radius:20px;padding:20px 22px;
+  background:linear-gradient(120deg,rgba(46,139,154,.18),rgba(16,22,30,.45) 58%)}
+.access-seal .seal-ico{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:rgba(95,198,209,.14);border:1px solid rgba(95,198,209,.35)}
+.access-seal b{display:block;font-size:1.04rem;line-height:1.35}
+.access-seal span{color:var(--muted);font-size:.93rem;display:block;margin-top:4px}
+.free-panel{margin-top:18px;border:1px solid rgba(255,90,69,.38);border-radius:20px;padding:24px 24px 22px;
+  background:linear-gradient(130deg,rgba(232,64,47,.14),rgba(16,22,30,.5) 58%)}
+.free-panel .fp-tag{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--red-hot);font-weight:700}
+.free-panel h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.34rem;font-weight:800;margin:9px 0 8px;line-height:1.15}
+.free-panel p{color:var(--ivory-dim);font-size:.98rem;max-width:32rem}
+.free-panel .fp-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:19px}
+.free-panel .fp-note{color:var(--muted);font-size:.88rem;font-weight:600}
+
+/* 4 cartas de exemplo */
+.sample-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 30px;margin:74px 0 26px}
+.sample-head h3{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+.sample-head h3 em{font-style:normal;color:var(--red-hot)}
+.sample-head p{color:var(--muted);max-width:30rem;font-size:1rem}
+.sample-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sample-card{background:linear-gradient(170deg,#fdfaf2,#efe7d5 74%,#e7dcc3);color:#1c1710;border-radius:20px;
+  padding:20px 19px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 30px 56px rgba(0,0,0,.42);transition:transform .3s}
+.sample-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.sample-card::before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(143,29,20,.3);border-radius:14px;pointer-events:none}
+.sample-card .sc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+.sample-card .sc-sys{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:700;background:rgba(232,64,47,.13);color:var(--red-deep);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.sample-card .sc-num{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;opacity:.5;white-space:nowrap}
+.sample-card .sc-art{display:grid;place-items:center;padding:12px 0 6px;position:relative;z-index:1}
+.sample-card .sc-art svg{width:min(118px,58%);height:auto;display:block}
+.sample-card .sc-q{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.02rem;line-height:1.26;position:relative;z-index:1}
+.sample-card .sc-div{height:1px;background:rgba(28,23,16,.16);margin:15px 0 12px;position:relative;z-index:1}
+.sample-card .sc-albl{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--teal);font-weight:700;position:relative;z-index:1}
+.sample-card .sc-a{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;line-height:1.16;margin-top:5px;position:relative;z-index:1}
+.sample-card .sc-why{color:#5c5546;font-size:.88rem;line-height:1.45;margin-top:7px;position:relative;z-index:1}
+.sample-card .sc-macete{margin-top:auto;padding-top:14px;position:relative;z-index:1}
+.sample-card .sc-macete div{background:rgba(232,64,47,.1);border:1px solid rgba(255,90,69,.35);border-radius:12px;
+  padding:9px 11px;text-align:center;font-weight:800;font-size:.85rem;color:var(--red-deep);line-height:1.35}
+
+/* bônus */
+.bonus-head{margin:74px 0 26px}
+.bonus-head h3{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+.bonus-head h3 em{font-style:normal;color:var(--cyan)}
+.bonus-head p{color:var(--muted);margin-top:10px;max-width:38rem;font-size:1rem}
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bonus{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:20px;padding:26px 24px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.bonus:hover{transform:translateY(-5px);border-color:rgba(95,198,209,.5)}
+.bonus .b-tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:.64rem;
+  letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--cyan);
+  border:1px solid rgba(95,198,209,.4);border-radius:999px;padding:6px 12px}
+.bonus .b-ico{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin:18px 0 15px;
+  background:radial-gradient(52px 52px at 50% 42%,rgba(95,198,209,.2),rgba(95,198,209,.05));
+  border:1px solid rgba(244,239,228,.09)}
+.bonus h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.24rem;font-weight:800;line-height:1.18;margin-bottom:9px}
+.bonus p{color:var(--muted);font-size:.95rem;line-height:1.55}
+.bonus .b-inc{display:flex;align-items:center;gap:8px;margin-top:17px;font-weight:800;font-size:.88rem;color:#7fd6a4}
+.receive-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;margin-top:46px;text-align:center}
+.receive-cta .rc-note{color:var(--muted);font-size:.94rem;font-weight:600}
+
+@media(max-width:1080px){
+  .sample-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:980px){
+  .receive-grid{grid-template-columns:1fr;gap:48px}
+  .receive-copy{max-width:640px;margin-inline:auto;width:100%}
+  .bonus-grid{grid-template-columns:1fr;max-width:640px;margin-inline:auto}
+}
+@media(max-width:640px){
+  .receive{padding:58px 0 66px}
+  .receive-grid{margin-top:40px}
+  .phone{transform:rotate(-1.2deg)}
+  .sample-grid{grid-template-columns:1fr;max-width:430px;margin-inline:auto}
+  .sample-head,.bonus-head{margin-top:54px}
+  .access-seal,.free-panel{padding:19px 18px}
+  .free-panel .btn{width:100%}
+  .receive-cta .btn{width:100%}
+}
+
 /* ---------- sticky scroll scene ---------- */
 .scene{padding:0}
 .scene-track{height:270vh;height:270svh;position:relative}
@@ -574,6 +736,200 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-
   </div>
 </div>
 
+<!-- ======== VEJA O QUE VOCÊ RECEBE ======== -->
+<section class="receive" id="o-que-recebe">
+  <div class="wrap">
+    <p class="sec-kicker rv">Amostra do aplicativo + material gratuito</p>
+    <h2 class="sec-title rv">Veja o que você <em>recebe</em></h2>
+    <p class="sec-lead rv rv-d1">Antes de comprar, espie por dentro: o app com os decks dos 8 sistemas, 4 cartas de exemplo para baixar de graça e os bônus de estudo que acompanham o seu acesso.</p>
+
+    <div class="receive-grid">
+      <!-- celular com a tela do app -->
+      <div class="phone-zone">
+        <div class="phone" role="img" aria-label="Celular mostrando o aplicativo AnatoCards: progresso de estudo, uma carta do sistema cardiovascular aberta e os decks dos 8 sistemas">
+          <div class="phone-screen">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="app-head">
+              <svg class="logo-mark" aria-hidden="true"><use href="#anatologo"/></svg>
+              <div>
+                <div class="ah-name">Anato<b>Cards</b></div>
+                <div class="ah-sub">Seus decks de anatomia</div>
+              </div>
+              <span class="app-badge">App do aluno</span>
+            </div>
+
+            <div class="app-progress">
+              <div class="ap-row">
+                <span class="ap-lbl">Seu progresso</span>
+                <span class="ap-num" id="phoneProgressNum">36 / 120 cartas</span>
+              </div>
+              <div class="bar"><div class="fill" id="phoneProgressFill"></div></div>
+              <p class="ap-note">Salvo na nuvem: feche o app e continue de onde parou.</p>
+            </div>
+
+            <div class="app-card">
+              <div class="ac-top">
+                <span class="ac-sys">Cardiovascular</span>
+                <span class="ac-count">Carta aberta</span>
+              </div>
+              <div class="ac-body">
+                <div class="ac-art" id="phoneArt" aria-hidden="true"></div>
+                <p class="ac-q">Qual válvula separa o átrio esquerdo do ventrículo esquerdo?</p>
+              </div>
+              <p class="ac-a">Resposta: <b>Válvula mitral</b> (bicúspide)</p>
+              <div class="ac-macete">Mitral = esquerda, duas pontas</div>
+            </div>
+
+            <div class="app-actions">
+              <button type="button" class="aa-know" id="phoneKnow">Lembrei ✓</button>
+              <button type="button" class="aa-dunno" id="phoneDunno">Ainda não</button>
+            </div>
+            <p class="app-feedback" id="phoneFeedback" aria-live="polite">No app, você marca cada carta assim.</p>
+
+            <div class="app-decks">
+              <h4>Decks dos 8 sistemas</h4>
+              <div class="deck-chips">
+                <div class="deck-chip"><i></i><span>Cardiovascular</span><b>20</b></div>
+                <div class="deck-chip"><i></i><span>Nervoso</span><b>20</b></div>
+                <div class="deck-chip"><i></i><span>Respiratório</span><b>15</b></div>
+                <div class="deck-chip"><i></i><span>Muscular</span><b>15</b></div>
+                <div class="deck-chip"><i></i><span>Esquelético</span><b>15</b></div>
+                <div class="deck-chip"><i></i><span>Digestório</span><b>15</b></div>
+                <div class="deck-chip"><i></i><span>Urinário</span><b>10</b></div>
+                <div class="deck-chip"><i></i><span>Endócrino</span><b>10</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- texto + selo de acesso + amostra grátis -->
+      <div class="receive-copy">
+        <h3 class="rv">O app que acompanha você <em>até a prova</em></h3>
+        <p class="rv rv-d1">Nada de arquivo perdido no e-mail: você entra no aplicativo, escolhe o deck do sistema que vai cair na prova e revisa carta por carta, no celular, em qualquer intervalo do dia.</p>
+        <ul class="receive-feats">
+          <li class="rv"><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>Decks dos 8 sistemas</b> — 120 cartas organizadas para você estudar só o tema da prova ou o corpo inteiro.</span></li>
+          <li class="rv rv-d1"><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>Pilha de revisão</b> — marcou “ainda não”? A carta volta até você lembrar sem pensar.</span></li>
+          <li class="rv rv-d2"><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>App + PDF imprimível</b> — as mesmas 120 cartas para virar na tela ou imprimir e recortar.</span></li>
+        </ul>
+
+        <div class="access-seal rv">
+          <span class="seal-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4" stroke="#5fc6d1" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#5fc6d1" stroke-width="2"/><circle cx="12" cy="15.2" r="1.7" fill="#5fc6d1"/></svg>
+          </span>
+          <div>
+            <b>Acesso individual e exclusivo pelo e-mail da compra, progresso salvo na nuvem</b>
+            <span>Só quem comprou entra — e o seu avanço fica guardado na sua conta, para continuar de onde parou em qualquer aparelho.</span>
+          </div>
+        </div>
+
+        <div class="free-panel">
+          <span class="fp-tag">Material gratuito</span>
+          <h4>Baixe 4 cartas de exemplo, de graça</h4>
+          <p>Uma carta de cada sistema — cardiovascular, nervoso, respiratório e muscular — com pergunta, resposta e macete, do jeitinho que elas são dentro do app. Veja as 4 aqui embaixo e leve o PDF com você.</p>
+          <div class="fp-row">
+            <!-- Amostra gratuita: para trocar o arquivo, basta substituir o href abaixo pela URL definitiva do PDF. -->
+            <a class="btn btn-red btn-small" id="sampleDownload" href="https://shsxunffidtdxzukiiim.supabase.co/storage/v1/object/public/anatocards/amostra-gratis-4-cards.pdf" download="amostra-gratis-4-cards.pdf" data-sample-pdf>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Baixar amostra grátis
+            </a>
+            <span class="fp-note">PDF · sem cadastro · leia no celular ou imprima</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 cartas de exemplo -->
+    <div class="sample-head">
+      <h3 class="rv">As 4 cartas da <em>amostra gratuita</em></h3>
+      <p class="rv rv-d1">Pergunta na frente, resposta e macete no verso. É assim que cada uma das 120 cartas treina a sua memória.</p>
+    </div>
+    <div class="sample-grid">
+      <article class="sample-card rv">
+        <div class="sc-top"><span class="sc-sys">Cardiovascular</span><span class="sc-num">01 / 04</span></div>
+        <div class="sc-art" data-sample-art="coracao" aria-hidden="true"></div>
+        <p class="sc-q">Qual válvula separa o átrio esquerdo do ventrículo esquerdo?</p>
+        <div class="sc-div"></div>
+        <span class="sc-albl">Resposta</span>
+        <p class="sc-a">Válvula mitral</p>
+        <p class="sc-why">Também chamada de bicúspide: é por ela que o sangue oxigenado segue rumo à aorta.</p>
+        <div class="sc-macete"><div>Mitral = esquerda, duas pontas</div></div>
+      </article>
+      <article class="sample-card rv rv-d1">
+        <div class="sc-top"><span class="sc-sys">Nervoso</span><span class="sc-num">02 / 04</span></div>
+        <div class="sc-art" data-sample-art="cerebro" aria-hidden="true"></div>
+        <p class="sc-q">Qual nervo craniano desce do tronco encefálico e “viaja” até o abdômen?</p>
+        <div class="sc-div"></div>
+        <span class="sc-albl">Resposta</span>
+        <p class="sc-a">Nervo vago</p>
+        <p class="sc-why">É o X par craniano, o maior deles: atravessa pescoço e tórax até os órgãos do abdômen.</p>
+        <div class="sc-macete"><div>Vago = viajante: ele “vaga” pelo corpo</div></div>
+      </article>
+      <article class="sample-card rv rv-d2">
+        <div class="sc-top"><span class="sc-sys">Respiratório</span><span class="sc-num">03 / 04</span></div>
+        <div class="sc-art" data-sample-art="pulmao" aria-hidden="true"></div>
+        <p class="sc-q">Em qual estrutura do pulmão acontece a troca gasosa com o sangue?</p>
+        <div class="sc-div"></div>
+        <span class="sc-albl">Resposta</span>
+        <p class="sc-a">Alvéolos pulmonares</p>
+        <p class="sc-why">Nos alvéolos, o oxigênio entra no sangue e o gás carbônico sai. É a hematose.</p>
+        <div class="sc-macete"><div>Alvéolo = a “salinha” da troca de gases</div></div>
+      </article>
+      <article class="sample-card rv rv-d3">
+        <div class="sc-top"><span class="sc-sys">Muscular</span><span class="sc-num">04 / 04</span></div>
+        <div class="sc-art" data-sample-art="musculo" aria-hidden="true"></div>
+        <p class="sc-q">Qual músculo é o principal responsável pela inspiração?</p>
+        <div class="sc-div"></div>
+        <span class="sc-albl">Resposta</span>
+        <p class="sc-a">Diafragma</p>
+        <p class="sc-why">Ao contrair, ele desce e aumenta o volume da caixa torácica, fazendo o ar entrar.</p>
+        <div class="sc-macete"><div>Diafragma desce, o ar entra</div></div>
+      </article>
+    </div>
+
+    <!-- bônus de estudo -->
+    <div class="bonus-head">
+      <p class="sec-kicker rv">E ainda acompanha o seu acesso</p>
+      <h3 class="rv" style="margin-top:14px">Bônus de estudo <em>incluídos na compra</em></h3>
+      <p class="rv rv-d1">Três materiais para você saber o que revisar, em que ordem e o que conferir na véspera — sem montar plano de estudo do zero.</p>
+    </div>
+    <div class="bonus-grid">
+      <article class="bonus rv">
+        <span class="b-tag">Bônus 1</span>
+        <div class="b-ico" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#5fc6d1" stroke-width="1.9"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#5fc6d1" stroke-width="1.9" stroke-linecap="round"/><path d="M7.5 14l2.4 2.4L15.5 11" stroke="#ff5a45" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Guia de Revisão em 7 Dias</h4>
+        <p>Um roteiro dia a dia para passar pelos decks na ordem certa na semana da prova: o que virar em cada dia e quando repetir as cartas que você errou.</p>
+        <div class="b-inc"><svg width="16" height="16"><use href="#check"/></svg> Incluído no seu acesso</div>
+      </article>
+      <article class="bonus rv rv-d1">
+        <span class="b-tag">Bônus 2</span>
+        <div class="b-ico" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z" stroke="#5fc6d1" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="#5fc6d1" stroke-width="1.9"/><circle cx="12" cy="11" r="2.2" fill="#ff5a45"/></svg>
+        </div>
+        <h4>Mapa dos 8 Sistemas</h4>
+        <p>O corpo inteiro em uma visão só: onde cada sistema fica, o que ele faz e quais estruturas dele mais aparecem nas cartas — para você nunca estudar uma estrutura “solta”.</p>
+        <div class="b-inc"><svg width="16" height="16"><use href="#check"/></svg> Incluído no seu acesso</div>
+      </article>
+      <article class="bonus rv rv-d2">
+        <span class="b-tag">Bônus 3</span>
+        <div class="b-ico" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#5fc6d1" stroke-width="1.9"/><path d="M9 3.5h6v3H9z" fill="#5fc6d1"/><path d="M8.5 11l1.8 1.8L13.5 9.6M8.5 16.5l1.8 1.8 3.2-3.2M16 11h.01M16 16.5h.01" stroke="#ff5a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Checklist de Véspera de Prova</h4>
+        <p>A lista do que conferir na última revisão: estruturas que se confundem, macetes-chave e os decks para repassar antes de dormir — sem maratona de atlas.</p>
+        <div class="b-inc"><svg width="16" height="16"><use href="#check"/></svg> Incluído no seu acesso</div>
+      </article>
+    </div>
+
+    <div class="receive-cta">
+      <a class="btn btn-red" href="https://checkout.wiven.com.br/checkout/cmy956kl9048f01of66jw56eq?offer=11D0WXH&amp;code=direct" data-checkout>Quero o app + os bônus — R$ 37</a>
+      <span class="rc-note">Pagamento único · acesso imediato pelo e-mail da compra · 7 dias de garantia</span>
+    </div>
+  </div>
+</section>
+
 <!-- ======== DOR ======== -->
 <section>
   <div class="wrap">
@@ -774,6 +1130,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-
           <li><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>Pergunta na frente, resposta no verso</b> — com explicação curta e macete em cada carta.</span></li>
           <li><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>Pilha de revisão inteligente</b> — os cards que você erra voltam até você fixar.</span></li>
           <li><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>App interativo + PDF imprimível</b> — as mesmas 120 cartas para virar no celular ou imprimir e recortar.</span></li>
+          <li><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>Acesso individual e exclusivo</b> pelo e-mail da compra, com o seu progresso salvo na nuvem.</span></li>
+          <li><span class="ck"><svg width="15" height="15"><use href="#check"/></svg></span><span><b>3 bônus de estudo</b> — Guia de Revisão em 7 Dias, Mapa dos 8 Sistemas e Checklist de Véspera de Prova.</span></li>
         </ul>
       </div>
       <div class="offer-right">
@@ -1307,6 +1665,31 @@ btnRestart.addEventListener("click", function(){
 
 renderCard(false);
 document.getElementById("sceneArt").innerHTML = art("coracao", true);
+
+/* ---------- amostra do app + cartas de exemplo ---------- */
+document.getElementById("phoneArt").innerHTML = art("coracao", true);
+document.querySelectorAll("[data-sample-art]").forEach(function(el){
+  el.innerHTML = art(el.getAttribute("data-sample-art"), true);
+});
+var phoneDone = 36, phoneAnswered = false;
+var phoneFeedback = document.getElementById("phoneFeedback");
+function phoneAnswer(known){
+  if(phoneAnswered){
+    phoneFeedback.textContent = "É assim em cada carta: marcou, o app guarda e segue para a próxima.";
+    return;
+  }
+  phoneAnswered = true;
+  if(known){
+    phoneDone++;
+    document.getElementById("phoneProgressNum").textContent = phoneDone + " / 120 cartas";
+    document.getElementById("phoneProgressFill").style.width = (phoneDone / 120 * 100) + "%";
+    phoneFeedback.textContent = "Boa! Progresso salvo na nuvem, na sua conta.";
+  } else {
+    phoneFeedback.textContent = "Sem problema: essa carta volta para a sua pilha de revisão.";
+  }
+}
+document.getElementById("phoneKnow").addEventListener("click", function(){ phoneAnswer(true); });
+document.getElementById("phoneDunno").addEventListener("click", function(){ phoneAnswer(false); });
 
 /* ---------- marquee de sistemas ---------- */
 var systems = ["Cardiovascular","Nervoso","Respiratório","Muscular","Esquelético","Digestório","Urinário","Endócrino"];
